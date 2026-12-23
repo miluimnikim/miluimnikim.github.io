@@ -32,7 +32,7 @@ h3{margin:0;color:var(--olive);font-size:22px;line-height:1.4}
 .btn.wa{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:700}
 .btn.wa:hover{background:var(--dark)}.btn.em:hover{border-color:var(--olive)}
 .btn:focus-visible,summary:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}
-details{margin:0 0 14px}.hint{color:var(--olive);font-size:15px;margin-top:8px}.hint:empty{display:none}.role{color:var(--muted);font-size:15px}
+details{margin:0 0 14px}.tools{display:flex;gap:8px;margin-bottom:14px}.tools button{flex:1;font:inherit;font-size:16px;padding:7px 8px;cursor:pointer;color:var(--olive);background:#f3f3ea;border:1px solid transparent;border-radius:4px}.tools button:hover{border-color:var(--olive)}.tools button:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}.hint{color:var(--olive);font-size:15px;margin-top:8px}.hint:empty{display:none}.role{color:var(--muted);font-size:15px}
 summary{cursor:pointer;color:var(--olive)}
 .text{white-space:pre-line;margin-top:12px}
 .note{color:var(--muted);font-size:15px;margin:22px 0 0}
@@ -46,13 +46,13 @@ summary{cursor:pointer;color:var(--olive)}
     <svg class="logo" viewBox="0 0 123 83" role="img" aria-label="סמל מטה המילואימניקים"><path fill="#55592b" d="M0 0h123v83H0z"/><path fill="#fff" d="M110 4 124 30H96zM65 30h31L81 57zM81 57 98 83H64z"/></svg>
     <span>מטה המילואימניקים</span>
   </div>
-  <h1>הלחץ עליהם כבד. שישמעו גם אותנו.</h1>
-  <p>1,164 ימים אחרי הטבח אושרה סוף סוף ועדת חקירה ממלכתית. הממשלה שאישרה אותה נשענת על רוב צר, וכל ח"כ קובע.</p>
-  <p>אנחנו נשאנו בנטל מאז 7.10. עכשיו אנחנו אומרים לנבחרי הציבור: יש לכם גב. בחרו למי לכתוב, ושלחו. זה לוקח חצי דקה.</p>
+  <h1>הלחץ עליהם כבד. הגיע הזמן שישמעו גם אותנו.</h1>
+  <p>1,164 ימים אחרי הטבח אושרה סוף סוף ועדת חקירה ממלכתית ועל הגה הביטחון מונחות ידיים שאפשר לסמוך עליהן.<br>לצערנו, הממשלה נשענת על רוב צר, וכל ח"כ קובע.</p>
+  <p>בתור מי שנשאו בנטל מאז 7.10, עכשיו אנחנו אומרים לנבחרי הציבור: יש לכם גב. בחרו למי לכתוב חיזוק, ושלחו. זה לוקח חצי דקה.</p>
   <p class="total" id="total" aria-live="polite" hidden></p>
   <h2>למי כותבים?</h2>
   <div class="grid" id="grid"></div>
-  <p class="note">ההודעה נפתחת בוואטסאפ או במייל שלכם, ואפשר לערוך אותה לפני השליחה. המונה סופר לחיצות על הכפתורים, פעם אחת לכל ח"כ ולכל ערוץ מאותו דפדפן. איננו שומרים פרטים מזהים.</p>
+  <p class="note">ההודעה נפתחת בוואטסאפ או במייל שלכם, ואפשר לערוך אותה לפני השליחה. רוצים לכתוב קצת אחרת? לחצו על "ניסוח אחר". המונה סופר לחיצות על הכפתורים, פעם אחת לכל ח"כ ולכל ערוץ מאותו דפדפן. איננו שומרים פרטים מזהים.</p>
 </main>
 <script>
 // לעריכה: רשימת הח"כים והנוסח
@@ -109,6 +109,68 @@ const MKS = [
 const SIGN = 'מטה המילואימניקים';
 const SUBJECT = 'הודעה ממשרתי המילואים';
 
+// ניסוחים נוספים: לכל ח"כ פתיחה, אמצע וסיום. הנוסח הראשי (text) הוא האפשרות הראשונה בכל חלק, וכל שילוב חייב להיקרא טוב.
+const ALTS = {
+  30672: [
+    ['בדיון שבו מונית ליו"ר ועדת הכספים הבטחת לדאוג לכל אזרחי ישראל, ואמרת שאת המשרתים צריך להוקיר. לא עברו ימים רבים, והוועדה אישרה כ-272 מיליון שקל לנכי צה"ל. אצלנו מעריכים מעשים, ועל המעשה הזה מגיעה לך תודה.',
+     'כ-272 מיליון שקל לנכי צה"ל, שאושרו בוועדת הכספים בראשותך, הם לא עוד סעיף תקציבי בשבילנו. אלה חברים שלנו. תודה שעמדת במה שאמרת על הדאגה למשרתים.'],
+    ['אנחנו לא מסכימים איתך על הגיוס, ואין טעם לייפות את זה: אותם אנשים נקראים שוב ושוב. ובכל זאת, בזכות השותפות שבחרת בה יש היום ממשלה שאישרה ועדת חקירה ממלכתית.',
+     'על הגיוס עוד נתווכח, וביושר. המשפחות שלנו כורעות תחת הנטל. אבל העדפת לשבת ליד השולחן ולא לגרור את כולנו לעוד בחירות, ומהשולחן הזה כבר יצאה ועדת חקירה ממלכתית.'],
+    ['אל תיתן ללחצים לפרק את זה. מתוך שותפות אפשר להגיע להסדר שגם מי שמשרת יוכל לחיות איתו.',
+     'הישאר בממשלה הזו. אנחנו מוכנים לדבר, ומאמינים שאפשר להגיע להסדר הוגן.']],
+  30969: [
+    ['תלו נגדך שלטים בעיר שלך והפגינו מול הבית שלך, ואת אמרת בפשטות שאין סיכוי שתצביעי נגד הממשלה.',
+     'ראינו את הריאיון שלך. אחרי ימים של לחץ והפגנות מול הבית, הסברת בשקט שהבטחת משהו לבוחרים ושאת מתכוונת לעמוד בזה.'],
+    ['הכי קשה להחזיק בעמדה כשהלחץ מגיע מהאנשים שאת אוהבת. אמרת שאת מבינה אותם ומסתכלת להם בעיניים, ובכל זאת לא זזת. זו מנהיגות.',
+     'קל להיות נחושה מרחוק. את עושה את זה בבית, מול שכנים וחברים, ובלי לזלזל בכאב שלהם. אנחנו מעריכים את זה מאוד.'],
+    ['אחרי 1,164 ימים אושרה ועדת חקירה ממלכתית, ויש לך חלק בזה. אנחנו, שעזבנו הכול ב-7.10, לא נשכח את זה. את לא לבד.',
+     'הממשלה שאת שומרת עליה כבר אישרה ועדת חקירה ממלכתית. בשבילנו, משרתות ומשרתי המילואים, זה לא עוד סעיף בהסכם. תחזיקי מעמד, אנחנו מאחורייך.']],
+  30962: [
+    ['ביקשת בנאום הבכורה שלך לזכור, דווקא בתוך המחלוקות, את האהבה של כולנו למדינה. אנחנו מכירים את האהבה הזו מקרוב: במילואים היא מחזיקה יחד אנשים שלא מסכימים כמעט על כלום.',
+     'בנאום הבכורה פנית גם למי שחושבים אחרת ממך, ואמרת שיש בליבך מקום לכאב שלהם. מעטים מדברים כך היום. אנחנו הקשבנו.'],
+    ['הגבורה של ענר במיגונית הולכת איתנו. גם הדרך שבה את ממשיכה, בלי שנאה ועם הרבה אחריות, נותנת לנו כוח.',
+     'ענר עמד והגן על אנשים שלא הכיר, ואנחנו לא שוכחים. לראות אותך בוחרת לשרת את כולם, גם מול מילים קשות, מחזק אותנו.'],
+    ['לכידות היא לא סיסמה בשבילנו, היא מה שמחזיק צוות. אנחנו שמחים שהמשימה הזו בידיים שלך, ונעמוד לצידך.',
+     'המדינה צריכה עכשיו מישהי שמחברת. תודה שלקחת את זה על עצמך. אנחנו איתך.']],
+  30970: [
+    ['אמרת שלא יכולת להביט בעיניהם של חבריך לנשק בלי לפעול לפי צו מצפונך. אנחנו חברים כאלה. אחרי יותר מ-470 ימי מילואים שלך אנחנו מכבדים את זה, גם אם היינו מצביעים אחרת.',
+     'לא הסכמנו עם ההצבעה שלך נגד הממשלה, אבל שמענו את הנימוק: ההבטחה למשרתי המילואים. מי ששירת במלחמה הזו יותר מ-470 ימים ראוי שנקשיב לו.'],
+    ['עכשיו אנחנו מבקשים שתקשיב גם לנו. בין השיקולים שרשמת לעצמך בעד הממשלה הופיעו חיילי צה"ל ומשרתי המילואים. היינו שם בצדק.',
+     'ברשימת ה"בעד" שכתבת לעצמך באותו ערב הופיעו משרתי המילואים, דמוקרטיה ותקווה ישראלית. אלה בדיוק הסיבות שלנו לרצות שהממשלה הזו תצליח.'],
+    ['ועדת החקירה הממלכתית כבר אושרה. הבהרת שלא עזבת את הסיעה ושאתה כפוף למשמעת הקואליציונית, וזה חשוב לנו. תילחם עלינו מבפנים, ואל תיתן לממשלה הזו ליפול.',
+     'הממשלה כבר עשתה את מה שחיכינו לו 1,164 ימים, ואישרה ועדת חקירה ממלכתית. אמרת שההצבעה נגדה הייתה חד-פעמית. עזור לה להצליח, ודרוש ממנה לעמוד בהבטחות למשרתים.']],
+  30662: [
+    ['כשהרוחות סערו, פתחת את המליאה בקריאה לכולם לגלות אחריות. גינית אלימות כלפי חברי כנסת, שוטרים ואזרחים, בלי לשאול לאיזה מחנה הם שייכים. ככה מתנהג יו"ר של כל הכנסת.',
+     'אמרת שהזכות למחות והחובה לשמור על החוק אינן סותרות זו את זו. זה נשמע מובן מאליו, אבל בימים כאלה צריך מישהו שיגיד את זה בקול מכיסא היו"ר.'],
+    ['נפגשת עם נשיא בית המשפט העליון על ועדת החקירה הממלכתית, והדגשת שהרכבה צריך לתת ביטוי למגוון הקולות בחברה. גם אצלנו בצוותים יש את כל הקולות, וכולם רוצים לדעת את האמת.',
+     'אנחנו מחכים לוועדת חקירה ממלכתית מאז הבוקר ההוא. כשהדגשת שהיא צריכה להיות מקצועית ולזכות באמון רחב, דיברת גם בשמנו.'],
+    ['שמור על הוועדה, ושמור על הבית שאתה עומד בראשו. יש לך גב.',
+     'הלחצים רק יגברו. תמשיך באותו קו, ישר ורגוע. אנחנו איתך.']],
+  30928: [
+    ['לפני שהיית ח"כ היית אחד מאיתנו: לוחם מילואים שהתעקש שיקשיבו למשרתים. ביום הראשון שלך בכנסת הבטחת להיות הקול שלנו, ואנחנו זוכרים.',
+     'הקמת את "כתף אל כתף" כי מישהו היה צריך לדבר בשם מי שנושא בנטל. עכשיו אתה עושה את זה מתוך הכנסת, ומבחינתנו זה הישג של כולנו.'],
+    ['אנחנו רואים את האש שאתה סופג על הבחירה לתמוך בממשלה. דע שיש גם הרבה משרתים שחושבים שעשית נכון, ושוועדת החקירה הממלכתית שאושרה היא תחילתו של תיקון.',
+     'לא קל לעמוד מול ביקורת מהבית. אבל בזכות מי שבחרו לבנות ולא לפרק, יש ממשלה שאישרה ועדת חקירה ממלכתית.'],
+    ['המבחן הבא הוא חוק השירות. תדרוש שם שוויון אמיתי, ותדע שכשאתה נלחם על זה, אנחנו כתף אל כתף איתך.',
+     'עכשיו צריך חוק שירות שאפשר להסתכל איתו בעיניים למי שחזר מעוד סבב. אנחנו סומכים עליך שלא תתפשר על ההוגנות, וניתן לך את כל הגב.']],
+};
+// מחזיר פונקציה שנותנת בכל קריאה שילוב חדש, בלי חזרות עד שכל 27 השילובים מוצו
+function variants(m) {
+  const [hello, ...main] = m.text.split('\n\n');
+  const parts = main.map((t, i) => [t, ...ALTS[m.id][i]]);
+  const all = parts[0].flatMap(a => parts[1].flatMap(b => parts[2].map(c => [hello, a, b, c, SIGN].join('\n\n'))));
+  let pool = all.slice(1), last = all[0];
+  return () => {
+    if (!pool.length) pool = all.filter(t => t !== last);
+    // מעדיפים שילוב שכל חלקיו שונים מהנוסח שמוצג עכשיו
+    const now = last.split('\n\n'), diff = t => t.split('\n\n').filter((x, i) => x !== now[i]).length;
+    const best = Math.max(...pool.map(diff)), options = pool.filter(t => diff(t) === best);
+    last = options[Math.floor(Math.random() * options.length)];
+    pool = pool.filter(t => t !== last);
+    return last;
+  };
+}
+
 // מונה: Abacus, שירות ספירה חינמי. בהרצה מקומית נספר בנפרד כדי לא לזהם את הנתונים.
 const API = 'https://abacus.jasoncameron.dev';
 const NS = location.hostname.endsWith('github.io') ? 'mk-thanks-7f3k9q' : 'mk-thanks-7f3k9q-test';
@@ -122,25 +184,37 @@ for (const m of MKS) {
   el.innerHTML = `<div class="head"><div><h3>${m.name}</h3><div class="role">${m.role}</div><span class="mail" dir="ltr">${m.email}</span></div>
     <div class="count" hidden><b></b><span>פניות</span></div></div>
     <div class="split" aria-live="polite"></div>
-    <details><summary>לקריאת ההודעה</summary><div class="text"></div></details>
+    <details><summary>לקריאת ההודעה</summary><div class="text" aria-live="polite"></div></details>
+    <div class="tools"><button type="button" class="new">ניסוח אחר</button><button type="button" class="copy">העתקת ההודעה</button></div>
     <a class="btn wa" data-ch="wa" target="_blank" rel="noopener noreferrer">שליחה בוואטסאפ</a>
     <a class="btn em" data-ch="em">שליחה במייל</a>
     <div class="hint" role="status"></div>`;
-  const text = m.text + '\n\n' + SIGN;
-  el.querySelector('.text').textContent = text;
-  el.querySelector('.wa').href = `https://wa.me/${m.wa}?text=${encodeURIComponent(text)}`;
-  el.querySelector('.em').href = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(text.replace(/\n/g,'\r\n'))}`;
-  // Windows חוסם קישורי mailto ארוכים מ-2,048 תווים: שם מעתיקים את ההודעה ופותחים מייל ריק
-  const em = el.querySelector('.em');
-  if (/Windows/.test(navigator.userAgent) && em.href.length > 2000) {
-    em.href = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}`;
-    em.addEventListener('click', () => {
-      const hint = el.querySelector('.hint');
-      const fail = () => { el.querySelector('details').open = true; hint.textContent = 'העתיקו את ההודעה מכאן והדביקו אותה במייל שנפתח.'; };
-      if (!navigator.clipboard) return fail();
-      navigator.clipboard.writeText(text).then(() => { hint.textContent = 'ההודעה הועתקה. הדביקו אותה במייל שנפתח (Ctrl+V).'; }, fail);
-    });
-  }
+  const $ = q => el.querySelector(q), hint = $('.hint'), next = variants(m);
+  let text;
+  const setText = t => {
+    text = t;
+    $('.text').textContent = t;
+    $('.wa').href = `https://wa.me/${m.wa}?text=${encodeURIComponent(t)}`;
+    const mail = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}`;
+    const full = `${mail}&body=${encodeURIComponent(t.replace(/\n/g,'\r\n'))}`;
+    // Windows חוסם קישורי mailto ארוכים מ-2,048 תווים: שם מעתיקים את ההודעה ופותחים מייל ריק
+    const long = /Windows/.test(navigator.userAgent) && full.length > 2000;
+    $('.em').href = long ? mail : full;
+    $('.em').dataset.paste = long ? '1' : '';
+  };
+  const copy = async ok => {
+    try { await navigator.clipboard.writeText(text); hint.textContent = ok; }
+    catch {
+      $('details').open = true;
+      const r = document.createRange(); r.selectNodeContents($('.text'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      hint.textContent = 'ההעתקה האוטומטית נחסמה. ההודעה מסומנת, העתיקו אותה ידנית.';
+    }
+  };
+  setText(m.text + '\n\n' + SIGN);
+  $('.new').addEventListener('click', () => { setText(next()); $('details').open = true; hint.textContent = ''; });
+  $('.copy').addEventListener('click', () => copy('ההודעה הועתקה. אפשר להדביק אותה במייל או בכל מקום אחר.'));
+  $('.em').addEventListener('click', () => { if ($('.em').dataset.paste) copy('ההודעה הועתקה. הדביקו אותה במייל שנפתח (Ctrl+V).'); });
   el.querySelectorAll('.btn').forEach(a => a.addEventListener('click', () => hit(m, a.dataset.ch)));
   grid.append(el);
 }
