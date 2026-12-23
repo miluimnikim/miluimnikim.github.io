@@ -32,7 +32,7 @@ h3{margin:0;color:var(--olive);font-size:22px;line-height:1.4}
 .btn.wa{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:700}
 .btn.wa:hover{background:var(--dark)}.btn.em:hover{border-color:var(--olive)}
 .btn:focus-visible,summary:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}
-details{margin:0 0 14px}.name{display:block;font-weight:700;color:var(--olive);margin-top:22px}.name span{font-weight:400;font-size:15px;color:var(--muted)}#name{font:inherit;width:100%;max-width:22em;margin-top:6px;padding:8px 12px;border:1px solid var(--olive);border-radius:4px;background:#fff;color:var(--ink)}#name:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}.tools{display:flex;gap:8px;margin-bottom:14px}.tools button{flex:1;font:inherit;font-size:16px;padding:7px 8px;cursor:pointer;color:var(--olive);background:#f3f3ea;border:1px solid transparent;border-radius:4px}.tools button:hover{border-color:var(--olive)}.tools button:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}.hint{color:var(--olive);font-size:15px;margin-top:8px}.hint:empty{display:none}.role{color:var(--muted);font-size:15px}
+details{margin:0 0 14px}.name{display:block;font-weight:700;color:var(--olive);margin-top:22px}.name span{font-weight:400;font-size:15px;color:var(--muted)}#name{font:inherit;width:100%;max-width:22em;margin-top:6px;padding:8px 12px;border:1px solid var(--olive);border-radius:4px;background:#fff;color:var(--ink)}#name:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}.roles{display:flex;gap:22px;margin-top:10px}.roles label{cursor:pointer}.roles input{accent-color:var(--olive);width:18px;height:18px;vertical-align:-3px;margin:0 0 0 4px}.tools{display:flex;gap:8px;margin-bottom:14px}.tools button{flex:1;font:inherit;font-size:16px;padding:7px 8px;cursor:pointer;color:var(--olive);background:#f3f3ea;border:1px solid transparent;border-radius:4px}.tools button:hover{border-color:var(--olive)}.tools button:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}.hint{color:var(--olive);font-size:15px;margin-top:8px}.hint:empty{display:none}.role{color:var(--muted);font-size:15px}
 summary{cursor:pointer;color:var(--olive)}
 .text{white-space:pre-line;margin-top:12px}
 .note{color:var(--muted);font-size:15px;margin:22px 0 0}
@@ -50,8 +50,12 @@ summary{cursor:pointer;color:var(--olive)}
   <p>1,164 ימים אחרי הטבח אושרה סוף סוף ועדת חקירה ממלכתית ועל הגה הביטחון מונחות ידיים שאפשר לסמוך עליהן.<br>לצערנו, הממשלה נשענת על רוב צר, וכל ח"כ קובע.</p>
   <p>בתור מי שנשאו בנטל מאז 7.10, עכשיו אנחנו אומרים לנבחרי הציבור: יש לכם גב. בחרו למי לכתוב חיזוק, ושלחו. זה לוקח חצי דקה.</p>
   <p class="total" id="total" aria-live="polite" hidden></p>
-  <label class="name" for="name">איך קוראים לך? <span>מספיק שם פרטי, הוא יופיע בחתימת ההודעה</span></label>
+  <label class="name" for="name">איך קוראים לך? <span>מספיק שם פרטי, הוא יופיע בתחילת ההודעה</span></label>
   <input id="name" type="text" autocomplete="given-name" maxlength="30" placeholder="שם פרטי">
+  <div class="roles" role="radiogroup" aria-label="מי כותב">
+    <label><input type="radio" name="role" value="מילואימניק" checked> מילואימניק</label>
+    <label><input type="radio" name="role" value="מילואימניקית"> מילואימניקית</label>
+  </div>
   <h2>למי כותבים?</h2>
   <div class="grid" id="grid"></div>
   <p class="note">ההודעה נפתחת בוואטסאפ או במייל שלכם, ואפשר לערוך אותה לפני השליחה. בכל פעם מתקבלת גרסה קצת אחרת, ואפשר להחליף אותה ב"ניסוח אחר". המונה סופר לחיצות על הכפתורים, פעם אחת לכל ח"כ ולכל ערוץ מאותו דפדפן. השם שלכם נשאר בדפדפן ולא נשמר אצלנו.</p>
@@ -65,7 +69,7 @@ const CORE = [
   'ובכל זאת, חיכיתי לזה מאז 7.10: שהממשלה ההיא תתחלף, שיהיה על מי לסמוך בביטחון, ושתהיה ועדת חקירה ממלכתית. וזה קורה.',
   'אבל האמת? הרבה יותר קל ללכת למילואים כשהממשלה של 7.10 כבר לא שם, כשיש על מי לסמוך בביטחון, וכשוועדת חקירה ממלכתית כבר אושרה.',
 ];
-// כל הודעה מורכבת מפנייה, פתיחה, אמצע, וסיום, ובסוף השם של מי ששולח. כל שילוב חייב להיקרא טוב, ובלי תכנים אישיים או רגישים.
+// כל הודעה מורכבת מפנייה, פתיחה, אמצע, וסיום, ובשורה הראשונה מוצג מי ששולח. כל שילוב חייב להיקרא טוב, ובלי תכנים אישיים או רגישים.
 const MKS = [
   {id:30928, name:'יונתן שלו', role:'מייסד "כתף אל כתף"', email:'yshalev@knesset.gov.il', wa:'972549575740',
    hello: ['הי יונתן,', 'יונתן הי,'], parts: [
@@ -122,10 +126,11 @@ const MKS = [
      'תודה שהלכת על זה. אל תפרקו את הממשלה, ובואו נפתור יחד גם את הנטל.',
      'אז תודה על החלק שלך. ותחשוב גם על מי שנמצא במילואים כבר מאות ימים.']]},
 ];
-// חתימה בשם של מי ששולח, רק אם מילאו שם
-const SIGNOFFS = ['', 'יום טוב,\n'];
+// השורה הראשונה מציגה את מי ששולח: שם פרטי (אם מילאו) ומילואימניק או מילואימניקית
+const INTROS = [(n, r) => n ? `כאן ${n}, ${r}.` : `${r} כאן.`, (n, r) => n ? `אני ${n}, ${r}.` : `הודעה קצרה מ${r}.`];
 const nameInput = document.getElementById('name');
-const signature = i => { const n = nameInput.value.trim(); return n ? `\n${SIGNOFFS[i]}${n}` : ''; };
+const roleInputs = [...document.querySelectorAll('input[name=role]')];
+const intro = i => INTROS[i](nameInput.value.trim(), roleInputs.find(r => r.checked).value);
 const SUBJECT = 'מילה טובה מהמילואים';
 
 // מחזיר פונקציה שנותנת בכל קריאה הודעה אקראית אחרת, בלי חזרות עד שכל 90 השילובים מוצו
@@ -164,9 +169,10 @@ for (const m of MKS) {
     <div class="hint" role="status"></div>`;
   const $ = q => el.querySelector(q), hint = $('.hint'), next = variants(m);
   let text, base, sign;
-  const setText = (b, i = Math.floor(Math.random() * SIGNOFFS.length)) => {
+  const setText = (b, i = Math.floor(Math.random() * INTROS.length)) => {
     base = b; sign = i;
-    const t = text = b + signature(i);
+    const [hello, ...rest] = b.split('\n');
+    const t = text = [`${hello} ${intro(i)}`, ...rest].join('\n');
     $('.text').textContent = t;
     $('.wa').href = `https://wa.me/${m.wa}?text=${encodeURIComponent(t)}`;
     const mail = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}`;
@@ -187,7 +193,7 @@ for (const m of MKS) {
     }
   };
   setText(next());
-  nameInput.addEventListener('input', () => setText(base, sign));
+  [nameInput, ...roleInputs].forEach(x => x.addEventListener('input', () => setText(base, sign)));
   // אחרי כל שליחה או העתקה מוצגת גרסה חדשה. ההשהיה מבטיחה שהלחיצה עצמה תשתמש בגרסה שהוצגה.
   const rotate = () => setTimeout(() => setText(next()), 400);
   $('.new').addEventListener('click', () => { setText(next()); $('details').open = true; hint.textContent = ''; });
