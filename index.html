@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>מחזקים את חברי הכנסת · מטה המילואימניקים</title>
+<title>שישמעו גם אותנו · מטה המילואימניקים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&display=swap">
@@ -32,7 +32,7 @@ h3{margin:0;color:var(--olive);font-size:22px;line-height:1.4}
 .btn.wa{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:700}
 .btn.wa:hover{background:var(--dark)}.btn.em:hover{border-color:var(--olive)}
 .btn:focus-visible,summary:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}
-details{margin-top:28px;border-top:1px solid var(--olive);padding-top:16px}
+details{margin:0 0 14px}.hint{color:var(--olive);font-size:15px;margin-top:8px}.hint:empty{display:none}.role{color:var(--muted);font-size:15px}
 summary{cursor:pointer;color:var(--olive)}
 .text{white-space:pre-line;margin-top:12px}
 .note{color:var(--muted);font-size:15px;margin:22px 0 0}
@@ -46,29 +46,68 @@ summary{cursor:pointer;color:var(--olive)}
     <svg class="logo" viewBox="0 0 123 83" role="img" aria-label="סמל מטה המילואימניקים"><path fill="#55592b" d="M0 0h123v83H0z"/><path fill="#fff" d="M110 4 124 30H96zM65 30h31L81 57zM81 57 98 83H64z"/></svg>
     <span>מטה המילואימניקים</span>
   </div>
-  <h1>מחזקים את חברי הכנסת</h1>
-  <p>פנייה אישית של מילואימניקים לחברי הכנסת. בוחרים למי לפנות, ההודעה נפתחת מוכנה, ונשאר רק לשלוח.</p>
+  <h1>הלחץ עליהם כבד. שישמעו גם אותנו.</h1>
+  <p>1,164 ימים אחרי הטבח אושרה סוף סוף ועדת חקירה ממלכתית. הממשלה שאישרה אותה נשענת על רוב צר, וכל ח"כ קובע.</p>
+  <p>אנחנו נשאנו בנטל מאז 7.10. עכשיו אנחנו אומרים לנבחרי הציבור: יש לכם גב. בחרו למי לכתוב, ושלחו. זה לוקח חצי דקה.</p>
   <p class="total" id="total" aria-live="polite" hidden></p>
-  <h2>בוחרים למי לפנות</h2>
+  <h2>למי כותבים?</h2>
   <div class="grid" id="grid"></div>
-  <details><summary>הנוסח שיישלח</summary><div class="text" id="text"></div></details>
-  <p class="note">המונה סופר לחיצות על כפתורי הפנייה, פעם אחת לכל ח"כ ולכל ערוץ מאותו דפדפן. ההודעה עצמה נשלחת מהוואטסאפ או מהמייל שלכם, ולא נשמרים כאן פרטים מזהים.</p>
+  <p class="note">ההודעה נפתחת בוואטסאפ או במייל שלכם, ואפשר לערוך אותה לפני השליחה. המונה סופר לחיצות על הכפתורים, פעם אחת לכל ח"כ ולכל ערוץ מאותו דפדפן. איננו שומרים פרטים מזהים.</p>
 </main>
 <script>
 // לעריכה: רשימת הח"כים והנוסח
 const MKS = [
-  {id:30672, name:'יצחק פינדרוס', email:'ypindrus@knesset.gov.il', wa:'972503122033'},
-  {id:30969, name:'טל אוחנה',     email:'tohana@knesset.gov.il',   wa:'972504408806'},
-  {id:30962, name:'שירה שפירא',   email:'sshapira@knesset.gov.il', wa:'972506204579'},
-  {id:30970, name:'אליסף פרץ',    email:'eperetz@knesset.gov.il',  wa:'972543036556'},
-  {id:30662, name:'מתן כהנא',     email:'mkahana@knesset.gov.il',  wa:'972529461094'},
-  {id:30928, name:'יונתן שלו',    email:'yshalev@knesset.gov.il',  wa:'972549575740'},
+  {id:30672, name:'יצחק פינדרוס', role:'יו"ר ועדת הכספים', email:'ypindrus@knesset.gov.il', wa:'972503122033', text:
+`שלום הרב פינדרוס,
+
+כשנבחרת ליו"ר ועדת הכספים אמרת על המשרתים שצריך להוקיר אותם ולדאוג להם. כמה ימים אחר כך אישרה הוועדה בראשותך כ-272 מיליון שקל לנכי צה"ל. שמנו לב, ואנחנו מודים על כך.
+
+לא נסתיר: בשאלת הגיוס יש בינינו מחלוקת עמוקה, והנטל עלינו כבד מנשוא. אבל בחרת בשותפות במקום בעוד סבב בחירות, והממשלה הזו כבר אישרה ועדת חקירה ממלכתית.
+
+המשך לשמור על השותפות הזו, ובוא נמצא בתוכה פתרון הוגן גם למי שמשרת.`},
+  {id:30969, name:'טל אוחנה', role:'סיעת ישר!', email:'tohana@knesset.gov.il', wa:'972504408806', text:
+`שלום טל,
+
+ראינו את השלטים בירוחם ואת ההפגנות מול הבית שלך. ושמענו אותך אומרת, בלי למצמץ, שאין סיכוי שתצביעי נגד הממשלה.
+
+לעמוד מול יריבים זה קשה. לעמוד מול חברים ובני משפחה ולא לזוז, זה אומץ.
+
+אנחנו משרתים במילואים מאז 7.10, וחיכינו 1,164 ימים לוועדת חקירה ממלכתית. היא אושרה גם בזכותך. כשהרעש מתחת לבית מתגבר, תזכרי שיש מאחורייך הרבה מאוד אנשים שפשוט צועקים פחות.`},
+  {id:30962, name:'שירה שפירא', role:'שרת המורשת, החוסן הלאומי והלכידות החברתית', email:'sshapira@knesset.gov.il', wa:'972506204579', text:
+`שלום שירה,
+
+בנאום הבכורה שלך אמרת: "אין לנו ניצחון אמיתי אם בדרך אליו אנחנו מפסידים זה את זה". במילואים אנחנו חיים את המשפט הזה. אף אחד לא שואל את מי שלצידו למי הצביע.
+
+אנחנו זוכרים את ענר, שעמד בפתח המיגונית והגן על אנשים שלא הכיר. ואנחנו רואים אותך בוחרת באחריות ובאהבה גם כשתוקפים אותך.
+
+אין מתאימה ממך להוביל את איחוי הקרעים. אנחנו איתך.`},
+  {id:30970, name:'אליסף פרץ', role:'סיעת ישר!', email:'eperetz@knesset.gov.il', wa:'972543036556', text:
+`שלום אליסף,
+
+הצבעת נגד הקמת הממשלה, ואמרת שעשית זאת בלב כואב ומתוך מחויבות למשרתי המילואים. אחרי יותר מ-470 ימי מילואים, אף אחד מאיתנו לא מטיל ספק במחויבות שלך.
+
+אבל בדף שכתבת לעצמך באותו ערב, משרתי המילואים הופיעו דווקא בטור ה"בעד". לידם כתבת "תקווה ישראלית". אנחנו מסכימים עם הטור הזה.
+
+מאז כבר אישרה הממשלה ועדת חקירה ממלכתית, אחרי 1,164 ימים. אמרת שההצבעה נגד הייתה חד-פעמית. אנחנו סומכים על המילה שלך: תן לממשלה הזו לעבוד, ותהיה הקול שלנו בתוכה.`},
+  {id:30662, name:'מתן כהנא', role:'יו"ר הכנסת', email:'mkahana@knesset.gov.il', wa:'972529461094', text:
+`שלום מתן,
+
+בשבוע שבו כולם הרימו את הקול, ביקשת מנבחרי הציבור להוריד את הלהבות, והגנת באותה נשימה על הזכות למחות ועל החובה לשמור על החוק. כך נראית ממלכתיות.
+
+גם בוועדת החקירה הממלכתית עמדת על העיקר: ועדה מקצועית, שכל חלקי העם יוכלו לתת בה אמון. אנחנו, שנקראנו למילואים ב-7.10 ומאז שוב ושוב, צריכים בדיוק ועדה כזו. לא נקמה ולא טיוח, אלא אמת.
+
+ינסו לשחוק אותה ואותך. תחזיק חזק, אנחנו מאחוריך.`},
+  {id:30928, name:'יונתן שלו', role:'מייסד "כתף אל כתף"', email:'yshalev@knesset.gov.il', wa:'972549575740', text:
+`שלום יונתן,
+
+שלוש שנים נלחמת עלינו במסדרונות הכנסת. ביום שנכנסת אליה כח"כ הבטחת להיות הקול של המשרתים, ולוודא בכל צומת החלטה שלא מזמברים אותנו.
+
+בחרת לתת לממשלה הזו סיכוי, ושילמת על זה מחיר. אנחנו מעריכים את זה: הממשלה הזו כבר אישרה ועדת חקירה ממלכתית.
+
+עכשיו מגיע הצומת הגדול, חוק השירות. אנחנו מאחוריך כדי שתוכל לעמוד בו זקוף ולהביא הסדר הוגן למי שנושא בנטל. אל תוותר עלינו.`},
 ];
-const SUBJECT = 'תודה ממטה המילואימניקים';
-const message = name => `לכבוד ח"כ ${name},
-לקראת שבת רצינו להגיד תודה. אנחנו קבוצה של מאות לוחמות ולוחמי מילואים ששירתו מאות ימים מאז 7.10. לראשונה מאז אותו בוקר מובילים את המדינה אנשים שלא היו חלק מההנהגה שכשלה. ממשלה שהחליטה להקים ועדת חקירה ממלכתית ויכולה להחזיר את הביטחון. מאחוריך עומדים מילואימניקים רבים שרוצים לחזק אותך.
-שבת שלום,
-מטה המילואימניקים`;
+const SIGN = 'מטה המילואימניקים';
+const SUBJECT = 'הודעה ממשרתי המילואים';
 
 // מונה: Abacus, שירות ספירה חינמי. בהרצה מקומית נספר בנפרד כדי לא לזהם את הנתונים.
 const API = 'https://abacus.jasoncameron.dev';
@@ -80,18 +119,31 @@ const grid = document.getElementById('grid');
 for (const m of MKS) {
   const el = document.createElement('article');
   el.className = 'card'; el.id = 'mk-' + m.id;
-  el.innerHTML = `<div class="head"><div><h3>${m.name}</h3><span class="mail" dir="ltr">${m.email}</span></div>
+  el.innerHTML = `<div class="head"><div><h3>${m.name}</h3><div class="role">${m.role}</div><span class="mail" dir="ltr">${m.email}</span></div>
     <div class="count" hidden><b></b><span>פניות</span></div></div>
     <div class="split" aria-live="polite"></div>
-    <a class="btn wa" data-ch="wa" target="_blank" rel="noopener noreferrer">הודעה מוכנה בוואטסאפ</a>
-    <a class="btn em" data-ch="em">פנייה במייל</a>`;
-  const text = message(m.name);
+    <details><summary>לקריאת ההודעה</summary><div class="text"></div></details>
+    <a class="btn wa" data-ch="wa" target="_blank" rel="noopener noreferrer">שליחה בוואטסאפ</a>
+    <a class="btn em" data-ch="em">שליחה במייל</a>
+    <div class="hint" role="status"></div>`;
+  const text = m.text + '\n\n' + SIGN;
+  el.querySelector('.text').textContent = text;
   el.querySelector('.wa').href = `https://wa.me/${m.wa}?text=${encodeURIComponent(text)}`;
   el.querySelector('.em').href = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(text.replace(/\n/g,'\r\n'))}`;
+  // Windows חוסם קישורי mailto ארוכים מ-2,048 תווים: שם מעתיקים את ההודעה ופותחים מייל ריק
+  const em = el.querySelector('.em');
+  if (/Windows/.test(navigator.userAgent) && em.href.length > 2000) {
+    em.href = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}`;
+    em.addEventListener('click', () => {
+      const hint = el.querySelector('.hint');
+      const fail = () => { el.querySelector('details').open = true; hint.textContent = 'העתיקו את ההודעה מכאן והדביקו אותה במייל שנפתח.'; };
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(text).then(() => { hint.textContent = 'ההודעה הועתקה. הדביקו אותה במייל שנפתח (Ctrl+V).'; }, fail);
+    });
+  }
   el.querySelectorAll('.btn').forEach(a => a.addEventListener('click', () => hit(m, a.dataset.ch)));
   grid.append(el);
 }
-document.getElementById('text').textContent = message('[שם]');
 
 function render() {
   let total = 0, complete = true;
