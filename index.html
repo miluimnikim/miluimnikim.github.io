@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מחזקים את חברי הכנסת · מטה המילואימניקים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&display=swap">
+<style>
+:root{--olive:#55592b;--dark:#434722;--ink:#33342a;--muted:#6d6e63;--line:#c9cabd;--page:#fcfcfa}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 16px;background:var(--page);color:var(--ink);font:17px/1.7 "Noto Sans Hebrew",Arial,sans-serif}
+main{max-width:1110px;margin:auto;background:#fff;border:2px solid var(--olive);outline:1px solid var(--olive);outline-offset:-8px;padding:30px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:3px solid var(--olive);color:var(--olive);font-weight:700}
+.logo{width:112px;display:block}
+h1{margin:16px 0 34px;padding:12px 0;border-block:1px solid var(--olive);text-align:center;color:var(--olive);font-size:clamp(28px,5vw,44px);line-height:1.3}
+h2{color:var(--olive);font-size:25px;margin:28px 0 14px}
+p{max-width:36em;margin:0 0 16px}
+.total{color:var(--olive);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-top:2px solid var(--olive);padding:18px 20px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h3{margin:0;color:var(--olive);font-size:22px;line-height:1.4}
+.mail{font-weight:600;overflow-wrap:anywhere}
+.count{text-align:center;color:var(--olive);line-height:1.1;flex:none}
+.count b{display:block;font-size:32px;font-variant-numeric:tabular-nums}
+.count span{font-size:14px}
+.split{color:var(--muted);font-size:15px;margin:6px 0 14px;min-height:1.7em}
+.btn{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:4px;border:1px solid var(--line);color:var(--olive);margin-top:8px}
+.btn.wa{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:700}
+.btn.wa:hover{background:var(--dark)}.btn.em:hover{border-color:var(--olive)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid #a9ad6a;outline-offset:2px}
+details{margin-top:28px;border-top:1px solid var(--olive);padding-top:16px}
+summary{cursor:pointer;color:var(--olive)}
+.text{white-space:pre-line;margin-top:12px}
+.note{color:var(--muted);font-size:15px;margin:22px 0 0}
+[hidden]{display:none!important}
+@media(max-width:700px){body{padding:12px 8px}main{padding:22px 18px}.grid{grid-template-columns:minmax(0,1fr)}.logo{width:88px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg class="logo" viewBox="0 0 123 83" role="img" aria-label="סמל מטה המילואימניקים"><path fill="#55592b" d="M0 0h123v83H0z"/><path fill="#fff" d="M110 4 124 30H96zM65 30h31L81 57zM81 57 98 83H64z"/></svg>
+    <span>מטה המילואימניקים</span>
+  </div>
+  <h1>מחזקים את חברי הכנסת</h1>
+  <p>פנייה אישית של מילואימניקים לחברי הכנסת. בוחרים למי לפנות, ההודעה נפתחת מוכנה, ונשאר רק לשלוח.</p>
+  <p class="total" id="total" aria-live="polite" hidden></p>
+  <h2>בוחרים למי לפנות</h2>
+  <div class="grid" id="grid"></div>
+  <details><summary>הנוסח שיישלח</summary><div class="text" id="text"></div></details>
+  <p class="note">המונה סופר לחיצות על כפתורי הפנייה, פעם אחת לכל ח"כ ולכל ערוץ מאותו דפדפן. ההודעה עצמה נשלחת מהוואטסאפ או מהמייל שלכם, ולא נשמרים כאן פרטים מזהים.</p>
+</main>
+<script>
+// לעריכה: רשימת הח"כים והנוסח
+const MKS = [
+  {id:30672, name:'יצחק פינדרוס', email:'ypindrus@knesset.gov.il', wa:'972503122033'},
+  {id:30969, name:'טל אוחנה',     email:'tohana@knesset.gov.il',   wa:'972504408806'},
+  {id:30962, name:'שירה שפירא',   email:'sshapira@knesset.gov.il', wa:'972506204579'},
+  {id:30970, name:'אליסף פרץ',    email:'eperetz@knesset.gov.il',  wa:'972543036556'},
+  {id:30662, name:'מתן כהנא',     email:'mkahana@knesset.gov.il',  wa:'972529461094'},
+  {id:30928, name:'יונתן שלו',    email:'yshalev@knesset.gov.il',  wa:'972549575740'},
+];
+const SUBJECT = 'תודה ממטה המילואימניקים';
+const message = name => `לכבוד ח"כ ${name},
+לקראת שבת רצינו להגיד תודה. אנחנו קבוצה של מאות לוחמות ולוחמי מילואים ששירתו מאות ימים מאז 7.10. לראשונה מאז אותו בוקר מובילים את המדינה אנשים שלא היו חלק מההנהגה שכשלה. ממשלה שהחליטה להקים ועדת חקירה ממלכתית ויכולה להחזיר את הביטחון. מאחוריך עומדים מילואימניקים רבים שרוצים לחזק אותך.
+שבת שלום,
+מטה המילואימניקים`;
+
+// מונה: Abacus, שירות ספירה חינמי. בהרצה מקומית נספר בנפרד כדי לא לזהם את הנתונים.
+const API = 'https://abacus.jasoncameron.dev';
+const NS = location.hostname.endsWith('github.io') ? 'mk-thanks-7f3k9q' : 'mk-thanks-7f3k9q-test';
+const counts = {};
+const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k){try{localStorage.setItem(k,'1')}catch{}}};
+
+const grid = document.getElementById('grid');
+for (const m of MKS) {
+  const el = document.createElement('article');
+  el.className = 'card'; el.id = 'mk-' + m.id;
+  el.innerHTML = `<div class="head"><div><h3>${m.name}</h3><span class="mail" dir="ltr">${m.email}</span></div>
+    <div class="count" hidden><b></b><span>פניות</span></div></div>
+    <div class="split" aria-live="polite"></div>
+    <a class="btn wa" data-ch="wa" target="_blank" rel="noopener noreferrer">הודעה מוכנה בוואטסאפ</a>
+    <a class="btn em" data-ch="em">פנייה במייל</a>`;
+  const text = message(m.name);
+  el.querySelector('.wa').href = `https://wa.me/${m.wa}?text=${encodeURIComponent(text)}`;
+  el.querySelector('.em').href = `mailto:${m.email}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(text.replace(/\n/g,'\r\n'))}`;
+  el.querySelectorAll('.btn').forEach(a => a.addEventListener('click', () => hit(m, a.dataset.ch)));
+  grid.append(el);
+}
+document.getElementById('text').textContent = message('[שם]');
+
+function render() {
+  let total = 0, complete = true;
+  for (const m of MKS) {
+    const wa = counts[m.id + '-wa'], em = counts[m.id + '-em'], el = document.getElementById('mk-' + m.id);
+    const ok = wa !== undefined && em !== undefined;
+    el.querySelector('.count').hidden = !ok;
+    if (!ok) { complete = false; continue; }
+    el.querySelector('.count b').textContent = (wa + em).toLocaleString('he');
+    el.querySelector('.split').textContent = `וואטסאפ: ${wa.toLocaleString('he')} · מייל: ${em.toLocaleString('he')}`;
+    total += wa + em;
+  }
+  const t = document.getElementById('total');
+  t.hidden = !complete; t.textContent = `סך הכול פניות עד עכשיו: ${total.toLocaleString('he')}`;
+}
+async function load(key) {
+  try {
+    const r = await fetch(`${API}/get/${NS}/${key}`, {cache:'no-store'});
+    if (r.status === 404) counts[key] = Math.max(counts[key] || 0, 0);
+    else if (r.ok) counts[key] = Math.max(counts[key] || 0, (await r.json()).value);
+  } catch {}
+}
+async function hit(m, ch) {
+  const key = m.id + '-' + ch, flag = NS + ':' + key;
+  if (store.get(flag)) return;
+  store.set(flag);
+  try {
+    const r = await fetch(`${API}/hit/${NS}/${key}`, {keepalive:true});
+    if (!r.ok) throw 0;
+    counts[key] = (await r.json()).value; render();
+  } catch { try { localStorage.removeItem(flag) } catch {} }
+}
+Promise.all(MKS.flatMap(m => [load(m.id + '-wa'), load(m.id + '-em')])).then(render);
+</script>
+</body>
+</html>
